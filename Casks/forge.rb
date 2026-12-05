@@ -20,14 +20,28 @@ cask "forge" do
 
   app "Forge/Forge.app"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Forge.app"],
-                   must_succeed: false
-    if system_command("/usr/bin/xattr",
-                      args: ["-p", "com.apple.quarantine", "#{appdir}/Forge.app"],
-                      must_succeed: false).exit_status == 0
-      raise "Failed to clear com.apple.quarantine from #{appdir}/Forge.app"
+  # Homebrew 7 replaced Ruby flight blocks with declarative steps; older
+  # Homebrew lacks them, so the legacy block stays as the fallback.
+  if respond_to?(:postflight_steps)
+    postflight_steps do
+      run "/bin/sh",
+          args: [
+            "-c",
+            '/usr/bin/xattr -dr com.apple.quarantine "$1"; ! /usr/bin/xattr -p com.apple.quarantine "$1" >/dev/null 2>&1',
+            "sh",
+            "{{appdir}}/Forge.app",
+          ]
+    end
+  else
+    postflight do
+      system_command "/usr/bin/xattr",
+                     args: ["-dr", "com.apple.quarantine", "#{appdir}/Forge.app"],
+                     must_succeed: false
+      if system_command("/usr/bin/xattr",
+                        args: ["-p", "com.apple.quarantine", "#{appdir}/Forge.app"],
+                        must_succeed: false).exit_status == 0
+        raise "Failed to clear com.apple.quarantine from #{appdir}/Forge.app"
+      end
     end
   end
 
