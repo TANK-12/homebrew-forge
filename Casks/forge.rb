@@ -21,13 +21,14 @@ cask "forge" do
   app "Forge/Forge.app"
 
   # Homebrew 7 replaced Ruby flight blocks with declarative steps; older
-  # Homebrew lacks them, so the legacy block stays as the fallback.
-  if respond_to?(:postflight_steps)
+  # Homebrew lacks them, so the legacy block stays as the fallback. Not
+  # respond_to?: Homebrew 5 and older answer true for any method name.
+  if self.class.method_defined?(:postflight_steps)
     postflight_steps do
       run "/bin/sh",
           args: [
             "-c",
-            '/usr/bin/xattr -dr com.apple.quarantine "$1"; ! /usr/bin/xattr -p com.apple.quarantine "$1" >/dev/null 2>&1',
+            '/usr/bin/xattr -dr com.apple.quarantine "$1"; [ -d "$1" ] && ! /usr/bin/xattr -p com.apple.quarantine "$1" >/dev/null 2>&1',
             "sh",
             "{{appdir}}/Forge.app",
           ]
