@@ -2,9 +2,9 @@
 cask "forge" do
   arch arm: "arm64", intel: "x64"
 
-  version "0.4.12"
-  sha256 arm:   "1db7d6e0120ed7a3bbb6eb2fa534c469e85ed65343fa48d617ac05d1e4724fab",
-         intel: "12ae2c173dc9967149f6eb014a5b1a0c6b18ac28445a091054a3fb05a34cf958"
+  version "0.4.13"
+  sha256 arm:   "01880f6ac6bc9bc890642bd90ea5648c838a51291a9c84f20a91cb00f0c7953f",
+         intel: "7bb514d25e652bcecc998a224de6bab352da0b6f21668fa4046af8541f5daa7e"
 
   url "https://github.com/TANK-12/forge-releases/releases/download/v#{version}/forge-#{version}-macos-#{arch}.tar.gz"
   name "Forge"
