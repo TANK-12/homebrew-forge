@@ -12,10 +12,10 @@ cask "forge" do
   homepage "https://openzenith.app/"
 
   on_arm do
-    depends_on macos: ">= :ventura"
+    depends_on macos: :ventura
   end
   on_intel do
-    depends_on macos: ">= :sonoma"
+    depends_on macos: :sonoma
   end
 
   app "Forge/Forge.app"
